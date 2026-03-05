@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Sign In | QUICKJUSTICE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: var(--slate-900);
+      color: var(--slate-900);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ANIMATED MESH BACKGROUND */
+    .bg-mesh {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: var(--slate-900);
+      overflow: hidden;
+    }
+
+    .mesh-blob {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: meshFloat 20s infinite alternate ease-in-out;
+    }
+
+    .blob-1 {
+      background: #4f46e5;
+      top: -10%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      background: #7c3aed;
+      bottom: -10%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      background: #ec4899;
+      top: 40%;
+      left: 30%;
+      animation-delay: -10s;
+    }
+
+    @keyframes meshFloat {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(100px, 50px) scale(1.1) rotate(20deg);
+      }
+    }
+
+    .auth-container {
+      display: flex;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* LEFT SIDE - BRAND/IMAGE */
+    .auth-visual {
+      flex: 1.2;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 60px;
+      color: white;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 991px) {
+      .auth-visual {
+        display: none;
+      }
+    }
+
+    .visual-content {
+      animation: fadeIn 1s ease-out;
+    }
+
+    .visual-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 15px rgba(129, 140, 248, 0.5));
+    }
+
+    .visual-title {
+      font-size: 3.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+
+    .visual-text {
+      font-size: 1.125rem;
+      color: var(--slate-300);
+      line-height: 1.6;
+      max-width: 440px;
+    }
+
+    /* RIGHT SIDE - FORM (GLASSMORPHISM) */
+    .auth-form-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 36px 40px;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .form-header {
+      margin-bottom: 24px;
+      animation: slideDown 0.6s ease-out backwards;
+      animation-delay: 0.2s;
+    }
+
+    .form-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .form-subtitle {
+      color: var(--slate-500);
+      font-size: 0.95rem;
+    }
+
+    /* STAGGERED FORM ANIMATION */
+    .input-group-custom {
+      margin-bottom: 18px;
+      animation: slideUp 0.6s ease-out backwards;
+    }
+
+    .input-group-custom:nth-child(1) {
+      animation-delay: 0.3s;
+    }
+
+    .input-group-custom:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    .btn-submit {
+      animation: slideUp 0.6s ease-out backwards;
+      animation-delay: 0.5s;
+      padding: 14px;
+      margin-top: 4px;
+    }
+
+    .social-section {
+      animation: fadeIn 0.8s ease-out backwards;
+      animation-delay: 0.7s;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--slate-100);
+      background-color: var(--slate-50);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      background-color: white;
+      box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--slate-400);
+      transition: all 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .password-toggle:hover {
+      color: var(--primary);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* BUTTONS */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 12px;
+      box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.5);
+      filter: brightness(1.1);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0) scale(1);
+    }
+
+    /* SOCIAL LOGIN */
+    .social-section {
+      margin-top: 40px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin-bottom: 32px;
+      color: var(--slate-400);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--slate-200);
+    }
+
+    .divider span {
+      padding: 0 16px;
+    }
+
+    .social-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px;
+      border: 2px solid var(--slate-100);
+      border-radius: 12px;
+      background: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-social:hover {
+      background-color: var(--slate-50);
+      border-color: var(--slate-200);
+      transform: translateY(-1px);
+    }
+
+    .footer-text {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--slate-500);
+    }
+
+    .footer-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .footer-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+
+    .footer-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hide native password toggle */
+    input::-ms-reveal,
+    input::-ms-clear,
+    input::-webkit-contacts-auto-fill-button,
+    input::-webkit-credentials-auto-fill-button,
+    input::-webkit-password-toggle-button {
+      display: none !important;
+    }
+  </style>
+  <link href="css/sidebar.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="bg-mesh">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Visual Section -->
+    <div class="auth-visual">
+      <div class="visual-content">
+        <div class="visual-icon">
+          <i class="fas fa-scale-balanced"></i>
+        </div>
+        <h1 class="visual-title">Justice, Simplified.</h1>
+        <p class="visual-text">Streamline your legal complaint process with our intuitive platform. Track applications, communicate with authorities, and expedite resolutions—all in one secure portal.</p>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="auth-form-section">
+      <div class="form-wrapper">
+        <div class="mobile-logo">QUICKJUSTICE</div>
+        <div class="form-header">
+          <h2 class="form-title">Portal Access</h2>
+          <p class="form-subtitle">Enter credentials to initialize secure session.</p>
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="input-group-custom">
+            <label class="input-label" for="email">Email Address</label>
+            <input type="email" class="input-field" name="email" id="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="input-group-custom">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <label class="input-label" for="password" style="margin-bottom: 0;">Password</label>
+              <a href="#" class="footer-link" style="font-size: 0.8125rem;" id="forgotPasswordLink">Forgot?</a>
+            </div>
+            <div class="password-container">
+              <input type="password" class="input-field" name="password" id="password" placeholder="••••••••" required>
+              <i class="fa-regular fa-eye password-toggle" id="togglePassword"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="loginBtn">Initialize Session</button>
+        </form>
+
+        <div class="social-section">
+          <div class="divider">
+            <span>Or continue with</span>
+          </div>
+          <div class="social-btns">
+            <button class="btn-social" id="googleLoginBtn">
+              <i class="fab fa-google"></i> Google
+            </button>
+            <button class="btn-social" id="appleLoginBtn">
+              <i class="fab fa-apple"></i> Apple
+            </button>
+          </div>
+        </div>
+
+        <p class="footer-text">
+          New to portal? <a href="register.html" class="footer-link">Register Identity</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    $(document).ready(function () {
+      // Password Toggle
+      $('#togglePassword').on('click', function () {
+        const passwordInput = $('#password');
+        const type = passwordInput.attr('type') === 'password' ? 'text' : 'password';
+        passwordInput.attr('type', type);
+        $(this).toggleClass('fa-eye fa-eye-slash');
+      });
+
+      // Clear form on load
+      function clearForm() {
+        $('#loginForm')[0].reset();
+        $('#email').val('');
+        $('#password').val('');
+      }
+      clearForm();
+      setTimeout(clearForm, 100);
+
+      // Login Logic
+      $('#loginForm').on('submit', function (e) {
+        e.preventDefault();
+        const btn = $('#loginBtn');
+        const email = $('#email').val();
+        const password = $('#password').val();
+
+        btn.prop('disabled', true).text('Signing in...');
+
+        $.ajax({
+          url: 'http://127.0.0.1:8000/api/auth/login/',
+          type: 'POST',
+          data: {
+            email: email,
+            password: password
+          },
+          xhrFields: {
+            withCredentials: true
+          },
+          success: function (res) {
+            sessionStorage.setItem('user_email', res.email || email);
+            window.location.href = 'index.html';
+          },
+          error: function (err) {
+            btn.prop('disabled', false).text('Continue');
+            Swal.fire({
+              icon: 'error',
+              title: 'Login Failed',
+              text: err.responseJSON?.error || 'Invalid credentials',
+              confirmButtonColor: '#6366f1'
+            });
+          }
+        });
+      });
+
+      // Placeholders for Social/Forgot
+      $('#forgotPasswordLink, #googleLoginBtn, #appleLoginBtn').on('click', function (e) {
+        e.preventDefault();
+        Swal.fire({
+          icon: 'info',
+          title: 'Coming Soon',
+          text: 'This feature is currently under development.',
+          confirmButtonColor: '#6366f1'
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

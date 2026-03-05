@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Email Status | QUICKJUSTICE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            
+            --bg-light: #f3f4f6;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #333;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 0;
+            /* Full default */
+            padding: 30px;
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 769px) {
+            .main-content.active {
+                margin-left: 280px;
+            }
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        #sidebarCollapse {
+            background: none;
+            border: none;
+            color: #333;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 768px) {
+            .main-content.active {
+                margin-left: 0;
+            }
+
+            #sidebarOverlay {
+                display: none;
+                position: fixed;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                top: 0;
+                left: 0;
+            }
+
+            #sidebarOverlay.active {
+                display: block;
+            }
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* STAT CARDS */
+        .stat-card {
+            background: #fff;
+            border-radius: 15px;
+            border: 1px solid #cbd5e1 !important;
+            /* Added visible border */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card .card-body {
+            padding: 1.5rem;
+        }
+
+        .stat-label {
+            color: #829ab1;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* TABLE */
+        .table-container {
+            background: #fff;
+            border-radius: 15px;
+            border: 1px solid #cbd5e1;
+            /* Added visible border */
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table {
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #dee2e6;
+            padding: 15px;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* BADGES */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-success-email {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-failed-email {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .badge-no-email {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .btn-refresh {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 500;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-refresh:hover {
+            background-color: #0b5ed7;
+        }
+
+        .delete-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid #fee2e2;
+            background: #fff;
+            color: #ef4444;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover:not(:disabled) {
+            background: #fee2e2;
+        }
+
+        .delete-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f3f4f6;
+            border-color: #e5e7eb;
+            color: #9ca3af;
+        }
+    </style>
+<link href="css/sidebar.css" rel="stylesheet"></head>
+
+<body>
+    <div id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand d-flex justify-content-center">
+            <a href="index.html"
+                class="btn btn-primary fw-bold w-100 py-3 d-flex align-items-center justify-content-center gap-2 rounded-3 shadow-sm"
+                style="font-size: 1.2rem;">
+                <i class="fas fa-scale-balanced"></i> QUICKJUSTICE
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="complaint.html"><i class="fas fa-file-signature"></i> File Complaint</a>
+            <a href="AI analysis.html"><i class="fas fa-folder-open"></i> AI Analysis</a>
+            <a href="email-status.html" class="active"><i class="fas fa-users"></i> Email Status</a>
+            <a href="locate.html"><i class="fas fa-map-marked-alt"></i> Find Cyber Cell</a>
+            <a href="feedback.html"><i class="fas fa-star"></i> Feedback</a>
+            <a href="setting.html"><i class="fas fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" onclick="handleLogout(); return false;" class="logout-link">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="page-title ms-2"><i class="fas fa-envelope-open-text text-primary"></i> Email Notification
+                    Status</div>
+            </div>
+
+        </div>
+
+        <!-- STATISTICS CARDS -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="stat-label">Total Users</p>
+                                <h3 class="stat-value" id="totalUsers">0</h3>
+                            </div>
+                            <div class="p-3 bg-primary bg-opacity-10 rounded-3 text-primary">
+                                <i class="fas fa-users fa-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="stat-label">Emails Sent</p>
+                                <h3 class="stat-value text-success" id="emailsSuccess">0</h3>
+                            </div>
+                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-success">
+                                <i class="fas fa-check-circle fa-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="stat-label">Emails Failed</p>
+                                <h3 class="stat-value text-danger" id="emailsFailed">0</h3>
+                            </div>
+                            <div class="p-3 bg-danger bg-opacity-10 rounded-3 text-danger">
+                                <i class="fas fa-times-circle fa-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="stat-label">Success Rate</p>
+                                <h3 class="stat-value text-info" id="successRate">0%</h3>
+                            </div>
+                            <div class="p-3 bg-info bg-opacity-10 rounded-3 text-info">
+                                <i class="fas fa-chart-pie fa-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EMAIL STATUS TABLE -->
+        <div class="table-container">
+            <div class="table-header">
+                <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-list me-2 text-primary"></i>User Email Status</h5>
+                <button class="btn btn-refresh" onclick="loadEmailStatus()"><i class="fas fa-sync-alt me-2"></i>Refresh
+                    Data</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Complaint #</th>
+                            <th>Category</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Sent At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emailStatusTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2 text-muted">Loading email status...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Load email status on page load
+        $(document).ready(function () {
+            loadEmailStatus();
+        });
+
+        function loadEmailStatus() {
+            $.ajax({
+                url: `${API_BASE}/email-status/`,
+                type: 'GET',
+                xhrFields: { withCredentials: true },
+                success: function (data) {
+                    console.log('Email status loaded:', data);
+
+                    // Update statistics
+                    $('#totalUsers').text(data.statistics.total_users || 0);
+                    $('#emailsSuccess').text(data.statistics.emails_sent_success || 0);
+                    $('#emailsFailed').text(data.statistics.emails_sent_failed || 0);
+                    $('#successRate').text(data.statistics.success_rate + '%');
+
+                    // Populate table
+                    const tbody = $('#emailStatusTableBody');
+                    tbody.empty();
+
+                    if (!data.complaints || data.complaints.length === 0) {
+                        tbody.append(`
+              <tr>
+                <td colspan="6" class="text-center text-muted">No email history found</td>
+              </tr>
+            `);
+                        return;
+                    }
+
+                    data.complaints.forEach(comp => {
+                        let emailStatusBadge = '';
+                        let lastSent = '<span class="text-muted fst-italic">Pending</span>';
+
+                        if (comp.email_status === true) {
+                            emailStatusBadge = '<span class="status-badge badge-success-email"><i class="fas fa-check-circle"></i> Delivered</span>';
+                        } else if (comp.email_status === false) {
+                            emailStatusBadge = '<span class="status-badge badge-failed-email"><i class="fas fa-exclamation-circle"></i> Failed</span>';
+                        } else {
+                            emailStatusBadge = '<span class="status-badge badge-no-email"><i class="far fa-clock"></i> Not Sent</span>';
+                        }
+
+                        if (comp.last_email_sent_at) {
+                            lastSent = new Date(comp.last_email_sent_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+                        }
+
+                        tbody.append(`
+              <tr>
+                <td class="fw-bold text-primary">#${comp.complaint_id}</td>
+                <td class="fw-medium">${comp.category}</td>
+                <td class="text-muted">${comp.user_email}</td>
+                <td>${emailStatusBadge}</td>
+                <td>${lastSent}</td>
+                <td>
+                   <button class="btn btn-sm delete-btn" onclick="deleteUser(${comp.user_id || 0})" disabled title="Delete User (Disabled per updated flow)"><i class="fas fa-trash-alt"></i></button>
+                </td>
+              </tr>
+            `);
+                    });
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading email status:', error);
+                    $('#emailStatusTableBody').html(`
+            <tr>
+              <td colspan="6" class="text-center text-danger">
+                Failed to load data. Please refresh the page.
+              </td>
+            </tr>
+          `);
+                }
+            });
+        }
+
+        function deleteUser(userId) {
+            // Disabled for now as we are listing complaints, not users directly
+            alert('Deleting from this view is disabled.');
+        } 
+    </script>
+
+
+</body>
+
+</html>
+

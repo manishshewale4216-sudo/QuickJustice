@@ -1,0 +1,591 @@
+// Main JS for QUICKJUSTICE frontend
+// Helper to get CSRF token
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+const csrftoken = getCookie('csrftoken');
+
+// Expose togglePassword globally for HTML onclick
+window.togglePassword = function (id) {
+  // If id is not provided (legacy login page call), default to 'password'
+  const targetId = typeof id === 'string' ? id : 'password';
+  const field = document.getElementById(targetId);
+  if (field) {
+    field.type = field.type === "password" ? "text" : "password";
+  }
+};
+
+// Setup global AJAX settings for CSRF
+$.ajaxSetup({
+  beforeSend: function (xhr, settings) {
+    if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+      xhr.setRequestHeader("X-CSRFToken", csrftoken);
+    }
+  }
+});
+
+const API_BASE = 'http://127.0.0.1:8000/api'; // Backend URL
+
+// ✅ Initialize on page load
+$(document).ready(function () {
+  // Auto-check authentication for protected pages
+  checkAuth();
+
+  // Load dashboard stats if on dashboard page
+  const currentPage = window.location.pathname.split('/').pop();
+  if (currentPage === 'dashboard.html') {
+    loadStats();
+  }
+});
+
+// Check if user is logged in (for protected pages)
+function checkAuth() {
+  const protectedPages = ['dashboard.html', 'complaint.html', 'AI analysis.html', 'setting.html', 'report.html'];
+  const currentPage = window.location.pathname.split('/').pop();
+
+  if (protectedPages.includes(currentPage)) {
+    $.ajax({
+      url: `${API_BASE}/profile/`,
+      type: 'GET',
+      xhrFields: { withCredentials: true },
+      success: function (user) {
+        // Store user info in sessionStorage
+        sessionStorage.setItem('user_email', user.email);
+        sessionStorage.setItem('user_name', user.full_name);
+
+        // Update any user display elements on the page
+        $('.user-email').text(user.email);
+        $('.user-name').text(user.full_name);
+      },
+      error: function (err) {
+        if (err.status === 401 || err.status === 403) {
+          sessionStorage.clear();
+          alert('🔒 Authentication Required\n\nYour session has expired or you are not logged in.\n\nPlease login to access this page.');
+          window.location.href = 'login.html';
+        } else if (err.status === 0) {
+          alert('⚠️ Connection Error\n\nCannot connect to the server. Please ensure the backend is running.');
+        }
+      }
+    });
+  }
+}
+
+// Logout function with confirmation
+function handleLogout(skipConfirm = false) {
+  // Ask for confirmation unless skipped
+  if (!skipConfirm) {
+    const confirmed = confirm('🚪 Logout Confirmation\n\nAre you sure you want to logout?\n\nYou will need to sign in again to access your account.');
+    if (!confirmed) return;
+  }
+
+  $.ajax({
+    url: `${API_BASE}/auth/logout/`,
+    type: 'POST',
+    xhrFields: { withCredentials: true },
+    success: function () {
+      // Clear session storage
+      sessionStorage.clear();
+
+      alert('✅ Logged Out Successfully!\n\nYou have been securely logged out. See you next time!');
+      window.location.href = 'login.html';
+    },
+    error: function (err) {
+      console.error('Logout error:', err);
+      // Clear session storage anyway
+      sessionStorage.clear();
+
+      // Force redirect even if API call fails
+      alert('⚠️ Session Cleared\n\nYou have been logged out locally. Redirecting to login...');
+      window.location.href = 'login.html';
+    }
+  });
+}
+
+// Expose logout function globally
+window.handleLogout = handleLogout;
+
+$(function () {
+  // Check authentication on page load
+  checkAuth();
+  // Simulate file upload preview and validation
+  $(document).on('change', '#evidence', function (e) {
+    const files = e.target.files;
+    const $preview = $('#uploadPreview').empty();
+    const allowed = ['image/png', 'image/jpg', 'image/jpeg', 'application/pdf', 'video/mp4'];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      if (!allowed.includes(f.type)) {
+        $('<div class="alert alert-warning">').text('Skipped: ' + f.name + ' (unsupported type)').appendTo($preview);
+        continue;
+      }
+      if (f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          $('<img>').attr('src', ev.target.result).appendTo($preview);
+        };
+        reader.readAsDataURL(f);
+      } else {
+        $('<div class="badge bg-secondary me-1">').text(f.name).appendTo($preview);
+      }
+    }
+  });
+
+  // Real Complaint Submit
+  // Pre-fill user details if on complaint page
+  if ($('#complaintForm').length) {
+    $.ajax({
+      url: `${API_BASE}/profile/`,
+      type: 'GET',
+      xhrFields: { withCredentials: true },
+      success: function (user) {
+        $('#full_name').val(user.full_name);
+        $('#email').val(user.email);
+        $('#mobile').val(user.mobile);
+      },
+      error: function (err) {
+        console.warn('Could not fetch profile (maybe not logged in):', err);
+        // Optional: Redirect to login if 401?
+      }
+    });
+  }
+
+  $(document).on('submit', '#complaintForm', function (e) {
+    e.preventDefault();
+    const $btn = $('#submitComplaint');
+    const originalText = $btn.html();
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Uploading...');
+
+    let formData = new FormData(this);
+
+    $.ajax({
+      url: `${API_BASE}/complaints/`,
+      type: 'POST',
+      data: formData,
+      processData: false,
+      contentType: false,
+      xhrFields: { withCredentials: true },
+      success: function (response) {
+        console.log('Complaint submitted successfully:', response);
+        $btn.prop('disabled', false).html(originalText);
+
+        // Show success message in result div
+        $('#complaintResult').html('<div class="alert alert-success"><i class="fas fa-check-circle"></i> <strong>Complaint submitted successfully! ID: ' + response.id + '</strong><br>AI Analysis triggered. Redirecting to analysis page in 1.5 seconds...</div>');
+
+        // Show browser alert popup
+        alert('✅ Complaint Submitted Successfully!\n\nComplaint ID: ' + response.id + '\n\nYour complaint has been received and AI analysis is being processed. You can view the results in the AI Analysis page.');
+
+        // Reset form
+        $('#complaintForm')[0].reset();
+        $('#uploadPreview').empty();
+
+        // Reload stats if function exists
+        if (typeof loadStats === 'function') loadStats();
+
+        // Automatically redirect to AI Analysis page after 1.5 seconds
+        setTimeout(function () {
+          window.location.href = 'AI analysis.html';
+        }, 1500);
+      },
+      error: function (err) {
+        $btn.prop('disabled', false).html(originalText);
+        console.error('Complaint submission error:', err);
+        let errorMsg = 'Error submitting complaint.';
+        if (err.status === 401) {
+          errorMsg = 'You must be logged in to submit a complaint.';
+        } else if (err.responseJSON) {
+          errorMsg = JSON.stringify(err.responseJSON);
+        } else if (err.responseText) {
+          errorMsg = err.responseText;
+        }
+        $('#complaintResult').html('<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> ' + errorMsg + '</div>');
+        alert('❌ Error: ' + errorMsg);
+      }
+    });
+  });
+
+  // Real Dashboard Stats
+  if ($('#loadStats').length || $('#totalComplaints').length) {
+    loadStats();
+  }
+
+  function loadStats() {
+    $.ajax({
+      url: `${API_BASE}/dashboard/stats/`,
+      type: 'GET',
+      xhrFields: { withCredentials: true },
+      success: function (data) {
+        $('#totalComplaints').text(data.total_complaints || 0);
+        $('#generatedReports').text(data.generated_reports || 0);
+        $('#pendingCount').text(data.pending_count || 0);
+      },
+      error: function (err) {
+        console.error('Failed to load stats:', err);
+        $('#totalComplaints').text('--');
+        $('#generatedReports').text('--');
+        $('#pendingCount').text('--');
+      }
+    });
+  }
+
+  // Load Reports for AI Analysis Page
+  if ($('#reportsList').length) {
+    loadReports();
+  }
+
+  function loadReports() {
+    console.log('Loading reports from API...');
+    $.ajax({
+      url: `${API_BASE}/reports/`,
+      type: 'GET',
+      xhrFields: { withCredentials: true },
+      success: function (data) {
+        console.log('Reports received:', data);
+        const $list = $('#reportsList');
+        $list.empty();
+
+        // Update Total Count Badge
+        $('#reportCountBadge').text('Total: ' + (data ? data.length : 0));
+
+        if (!data || data.length === 0) {
+          $list.html('<div class="alert alert-info text-center"><h5>No Reports Found</h5><p>Submit a complaint to generate AI analysis.</p><a href="complaint.html" class="btn btn-primary mt-2">File Complaint</a></div>');
+          return;
+        }
+
+        data.forEach(function (item) {
+          const statusBadge = item.status === 'completed' ? 'success' : item.status === 'analyzing' ? 'warning' : 'secondary';
+          const statusText = item.status.toUpperCase();
+          const createdDate = new Date(item.created_at).toLocaleString();
+
+          let cardHTML = `
+            <div class="card mb-4 shadow-sm">
+              <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                  <i class="fas fa-file-alt"></i> Complaint #${item.id} - ${item.category}
+                </h5>
+                <div>
+                  <span class="badge bg-${statusBadge} me-2">${statusText}</span>
+                  <button class="btn btn-sm btn-danger delete-btn" data-id="${item.id}">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <p><strong><i class="fas fa-calendar"></i> Submitted:</strong> ${createdDate}</p>
+                <p><strong><i class="fas fa-align-left"></i> Description:</strong></p>
+                <div class="border p-3 bg-light mb-3">${item.description}</div>
+          `;
+
+          if (item.report) {
+            cardHTML += `
+              <hr>
+              <h6 class="text-success"><i class="fas fa-robot"></i> AI Analysis Result:</h6>
+              <div class="border p-3 bg-light mb-3">
+                <pre style="white-space: pre-wrap; font-family: inherit;">${item.report.analysis_result}</pre>
+              </div>
+              <h6 class="text-danger"><i class="fas fa-gavel"></i> Recommended Charges:</h6>
+              <div class="border p-3 bg-light mb-3">
+                <pre style="white-space: pre-wrap; font-family: inherit;">${item.report.recommended_charges}</pre>
+              </div>
+            `;
+
+            // Add View Letter button if legal_letter exists
+            if (item.report.legal_letter) {
+              cardHTML += `
+                <div class="d-grid gap-2">
+                  <button class="btn btn-lg btn-primary view-letter-btn" 
+                          data-complaint-id="${item.id}" 
+                          data-category="${item.category}">
+                    <i class="fas fa-file-alt"></i> View Professional Legal Letter (A4)
+                  </button>
+                  <button class="btn btn-lg btn-success send-email-btn" 
+                          data-complaint-id="${item.id}" 
+                          data-email="${item.complainant_email || 'N/A'}">
+                    <i class="fas fa-envelope"></i> Send Email with PDF Report
+                  </button>
+                </div>
+              `;
+            }
+          } else {
+            cardHTML += '<div class="alert alert-warning mt-3"><i class="fas fa-hourglass-half"></i> AI Analysis is being processed...</div>';
+          }
+
+          cardHTML += '</div></div>';
+          $list.append(cardHTML);
+        });
+
+        console.log('Displayed', data.length, 'reports');
+
+        // Add click handlers for View Letter and Send Email buttons
+        setTimeout(function () {
+          // View Letter button handler
+          $(document).off('click', '.view-letter-btn').on('click', '.view-letter-btn', function (e) {
+            e.preventDefault();
+            const complaintId = parseInt($(this).data('complaint-id'));
+            const category = $(this).data('category');
+            const complaint = data.find(c => c.id === complaintId);
+            if (complaint && complaint.report && complaint.report.legal_letter) {
+              viewLetter(complaint.report.legal_letter, { id: complaintId, category: category });
+            } else {
+              alert('Legal letter not available for this complaint');
+            }
+          });
+
+          // Send Email button handler
+          $(document).off('click', '.send-email-btn').on('click', '.send-email-btn', function (e) {
+            e.preventDefault();
+            const complaintId = parseInt($(this).data('complaint-id'));
+            const email = $(this).data('email');
+
+            if (!email || email === 'N/A') {
+              alert('No email address found for this complaint');
+              return;
+            }
+
+            if (!confirm('Send PDF report to ' + email + '?')) return;
+
+            const $btn = $(this);
+            $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Sending...');
+
+            $.ajax({
+              url: `${API_BASE}/send-report-email/${complaintId}/`,
+              type: 'POST',
+              xhrFields: { withCredentials: true },
+              success: function (response) {
+                alert('✓ Email sent successfully to ' + email);
+                $btn.prop('disabled', false).html('<i class="fas fa-envelope"></i> Send Email with PDF Report');
+              },
+              error: function (err) {
+                console.error('Email send error:', err);
+                alert('✗ Failed to send email. Check SMTP settings in settings.py');
+                $btn.prop('disabled', false).html('<i class="fas fa-envelope"></i> Send Email with PDF Report');
+              }
+            });
+          });
+
+          console.log('Attached handlers to buttons');
+        }, 100);
+      },
+      error: function (err) {
+        console.error('Error loading reports:', err);
+        $('#reportsList').html('<div class="alert alert-danger text-center"><h5>Error Loading Reports</h5><p>Please try again or login if needed.</p><button class="btn btn-primary" onclick="location.reload()">Retry</button></div>');
+      }
+    });
+  }
+
+  // Attach Delete Handler
+  $(document).on('click', '.delete-btn', function (e) {
+    e.preventDefault();
+    const complaintId = $(this).data('id');
+
+    if (!confirm('Are you sure you want to delete this complaint? This action cannot be undone.')) {
+      return;
+    }
+
+    $.ajax({
+      url: `${API_BASE}/complaints/${complaintId}/`,
+      type: 'DELETE',
+      xhrFields: { withCredentials: true },
+      success: function (res) {
+        alert('Complaint deleted successfully.');
+        loadReports(); // Refresh list
+        // Also refresh dashboard stats if function exists
+        if (typeof loadStats === 'function') loadStats();
+      },
+      error: function (err) {
+        console.error('Error deleting complaint:', err);
+        alert('Failed to delete complaint.');
+      }
+    });
+  });
+
+  // --- Auth Handlers (Login/Register) ---
+  // Assuming these forms exist on login.html / register.html with specific IDs
+  $('#loginForm').on('submit', function (e) {
+    e.preventDefault();
+    const email = $('input[name="email"]').val();
+    const password = $('input[name="password"]').val();
+    const $btn = $('#loginBtn');
+
+    // Disable button and show loading state
+    $btn.prop('disabled', true).text('Signing in...');
+
+    $.ajax({
+      url: `${API_BASE}/auth/login/`,
+      type: 'POST',
+      data: { email: email, password: password },
+      xhrFields: { withCredentials: true },
+      success: function (res) {
+        // Store user info in sessionStorage for quick access
+        sessionStorage.setItem('user_email', res.email || email);
+        sessionStorage.setItem('user_role', res.role || 'user');
+
+        alert('✅ Login Successful!\n\nWelcome back! Redirecting to dashboard...');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 500);
+      },
+      error: function (err) {
+        $btn.prop('disabled', false).text('Continue');
+        let errorMsg = 'Invalid email or password. Please try again.';
+
+        if (err.status === 0) {
+          errorMsg = '❌ Connection Error\n\nCannot connect to server. Please ensure the backend is running on port 8000.';
+        } else if (err.responseJSON && err.responseJSON.error) {
+          errorMsg = '❌ Login Failed\n\n' + err.responseJSON.error;
+        } else if (err.responseJSON && err.responseJSON.non_field_errors) {
+          errorMsg = '❌ Login Failed\n\n' + err.responseJSON.non_field_errors[0];
+        }
+
+        alert(errorMsg);
+      }
+    });
+  });
+
+  $('#registerForm').on('submit', function (e) {
+    e.preventDefault();
+
+    // Password confirmation validation - FIXED: Use correct ID
+    const password = $('input[name="password"]').val();
+    const confirm = $('#confirm_password').val(); // Changed from #confirm to #confirm_password
+
+    if (password !== confirm) {
+      alert('Passwords do not match!');
+      return;
+    }
+
+    // Disable submit button
+    const $btn = $('#registerBtn');
+    $btn.prop('disabled', true).text('Creating account...');
+
+    // Collect form data matching serializer
+    const data = {
+      email: $('input[name="email"]').val(),
+      password: password,
+      full_name: $('input[name="full_name"]').val(),
+      mobile: $('input[name="mobile"]').val()
+    };
+
+    $.ajax({
+      url: `${API_BASE}/auth/register/`,
+      type: 'POST',
+      data: data,
+      success: function (res) {
+        alert('✅ Registration Successful!\n\nYour account has been created. Please login with your credentials.');
+        window.location.href = 'login.html';
+      },
+      error: function (err) {
+        $btn.prop('disabled', false).text('Create Account');
+        console.error("Registration Error:", err);
+
+        let errorMsg = '❌ Registration Failed\n\n';
+
+        if (err.status === 0) {
+          errorMsg += 'Cannot connect to server. Please ensure the backend is running.';
+        } else if (err.responseJSON) {
+          // Show specific field errors
+          const errors = err.responseJSON;
+
+          if (errors.email) {
+            errorMsg += 'Email: ' + errors.email[0] + '\n';
+          }
+          if (errors.mobile) {
+            errorMsg += 'Mobile: ' + errors.mobile[0] + '\n';
+          }
+          if (errors.password) {
+            errorMsg += 'Password: ' + errors.password[0] + '\n';
+          }
+          if (errors.error) {
+            errorMsg += errors.error;
+          }
+
+          // If no specific field errors, show general error
+          if (!errors.email && !errors.mobile && !errors.password && !errors.error) {
+            errorMsg += JSON.stringify(errors);
+          }
+        } else {
+          errorMsg += err.statusText || 'Unknown error occurred';
+        }
+
+        alert(errorMsg);
+      }
+    });
+  });
+
+
+  // Dark mode toggle
+  $('#darkToggle').on('click', function () {
+    $('html').toggleClass('dark');
+    const isDark = $('html').hasClass('dark');
+    $(this).text(isDark ? 'Light' : 'Dark');
+  });
+
+  // Language switcher (UI-only)
+  $('#langSwitch').on('change', function () {
+    const lang = $(this).val();
+    console.log('Language switched to', lang);
+  });
+
+  // Quick complaint submit
+  $('#quickSubmit').on('click', function () {
+    // Implement quick submit similarly if needed
+    alert('Please use the full complaint form for now.');
+  });
+
+  // Contact form submit (mock)
+  // Contact form submit
+  $('#contactForm').on('submit', function (e) {
+    e.preventDefault();
+    const $btn = $('#contactSubmit');
+    $btn.prop('disabled', true).text('Sending...');
+
+    const data = {
+      name: $('input[name="name"]').val(),
+      email: $('input[name="email"]').val(),
+      subject: $('input[name="subject"]').val(),
+      message: $('textarea[name="message"]').val()
+    };
+
+    $.ajax({
+      url: `${API_BASE}/contact/`,
+      type: 'POST',
+      data: data,
+      success: function (res) {
+        alert('Message sent successfully! Our team will contact you shortly.');
+        $('#contactForm')[0].reset();
+        $btn.prop('disabled', false).text('Send');
+      },
+      error: function (err) {
+        console.error(err);
+        alert('Failed to send message. Please try again.');
+        $btn.prop('disabled', false).text('Send');
+      }
+    });
+  });
+
+  // Smooth scroll
+  $('a[href^="#"]').on('click', function (e) {
+    const target = $(this.getAttribute('href'));
+    if (target.length) {
+      e.preventDefault();
+      $('html,body').animate({ scrollTop: target.offset().top - 70 }, 500);
+    }
+  });
+
+  // Back to top
+  $(window).on('scroll', function () {
+    if ($(window).scrollTop() > 400) $('#backTop').fadeIn(); else $('#backTop').fadeOut();
+  });
+  $('#backTop').on('click', function () { $('html,body').animate({ scrollTop: 0 }, 400); });
+});

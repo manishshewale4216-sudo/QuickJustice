@@ -1,0 +1,49 @@
+/* QUICKJUSTICE custom styles */
+:root{--primary:#0d6efd;--bg-dark:#0b1220}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+html.dark{background:#05060a;color:#e6eef8}
+.dark .sidebar{background:#071023}
+.dark .form-section{background:#081426;color:#dce9ff}
+.hero{background:linear-gradient(135deg,#061124 0%,#0b2b4a 100%);color:#fff}
+.hero .btn-outline-light{border-color:rgba(255,255,255,0.15)}
+.bg-gradient{background:linear-gradient(90deg, rgba(13,110,253,0.12), rgba(13,110,253,0.04));}
+.step{background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(9,30,66,0.06)}
+.card .fa-2x{color:var(--primary)}
+footer a{opacity:.85}
+/* feature card icons */
+.feature-card .icon{width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center}
+/* responsive tweaks */
+@media (max-width:767px){.hero h1{font-size:1.6rem}} 
+/* file upload preview */
+.upload-preview{display:flex;gap:.5rem;flex-wrap:wrap}
+.upload-preview img{max-width:100px;border-radius:6px;box-shadow:0 4px 10px rgba(2,6,23,0.08)}
+
+/* dashboard styles */
+.sidebar{min-height:100vh;background:#0f1724;color:#fff}
+.sidebar a{color:rgba(255,255,255,0.85)}
+.content-area{padding:2rem}
+
+/* subtle animations */
+.card, .step{transition:transform .18s ease, box-shadow .18s ease}
+.card:hover, .step:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.08)}
+
+/* forms */
+.form-section{background:#fff;padding:2rem;border-radius:10px;box-shadow:0 8px 20px rgba(2,6,23,0.04)}
+
+/* small helpers */
+.text-muted-muted{color:#8b96a9}
+
+/* Quick modal styling */
+.device-mockup{background:linear-gradient(180deg,#fff,#f8fbff);border-radius:18px}
+
+/* accessibility focus */
+a:focus, button:focus, input:focus, select:focus{outline:3px solid rgba(13,110,253,0.18);outline-offset:2px}
+
+/* Sections */
+#about h2{font-weight:700}
+#features .card{border-radius:12px;border:0;box-shadow:0 6px 20px rgba(9,30,66,0.04)}
+#faq .accordion-button{background:#fff}
+#contact .form-control{border-radius:8px}
+
+/* back to top */
+#backTop{position:fixed;right:18px;bottom:18px;display:none;z-index:999}

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>File Complaint | QUICKJUSTICE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="css/sidebar.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #eff6ff;
+      /* Soft blue page background */
+      color: #333;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      margin-left: 0;
+      /* Full width by default */
+      height: 100vh;
+      overflow-y: auto;
+      padding: 20px 30px;
+      display: none;
+      /* Hidden by JS initially */
+      transition: all 0.3s;
+    }
+
+    @media (min-width: 769px) {
+      .main-content.active {
+        margin-left: 280px;
+        /* Push content on desktop */
+      }
+    }
+
+    /* MEDIA QUERIES */
+    @media (max-width: 768px) {
+      /* Sidebar is already hidden by default (-260px) */
+      /* .active puts it at 0, which works for mobile too */
+
+      .main-content.active {
+        margin-left: 0;
+        /* Don't push content on mobile */
+      }
+
+      /* Overlay for mobile */
+      #sidebarOverlay {
+        display: none;
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        top: 0;
+        left: 0;
+      }
+
+      #sidebarOverlay.active {
+        display: block;
+      }
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: #fff;
+      padding: 15px 25px;
+      border-bottom: 1px solid #dee2e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #333;
+    }
+
+    #sidebarCollapse {
+      background: none;
+      border: none;
+      color: #333;
+      font-size: 1.5rem;
+      cursor: pointer;
+      margin-right: 15px;
+    }
+
+    .section-header {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      color: #333;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      background: #e9f2ff;
+      /* Soft blue background */
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #0d6efd;
+      border-left: 4px solid #0d6efd;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .form-label .text-danger {
+      color: #dc3545 !important;
+    }
+
+    .optional-field {
+      color: #60a5fa;
+      font-size: 0.85rem;
+      font-weight: normal;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      border: 1px solid #cbd5e1 !important;
+      /* Added visible border */
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      background: #f8f9fa !important;
+      border-bottom: 1px solid #dee2e6 !important;
+      color: #333 !important;
+    }
+
+    .form-control,
+    .form-select {
+      background-color: #fff !important;
+      border: 1px solid #dee2e6 !important;
+      color: #333 !important;
+    }
+
+    .form-control::placeholder {
+      color: #64748b !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #0d6efd !important;
+      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+    }
+  </style>
+  <link href="css/sidebar.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand d-flex justify-content-center">
+      <a href="index.html"
+        class="btn btn-primary fw-bold w-100 py-3 d-flex align-items-center justify-content-center gap-2 rounded-3 shadow-sm"
+        style="font-size: 1.2rem;">
+        <i class="fas fa-scale-balanced"></i> QUICKJUSTICE
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+      <a href="complaint.html" class="active"><i class="fas fa-file-signature"></i> File Complaint</a>
+      <a href="AI analysis.html"><i class="fas fa-folder-open"></i> AI Analysis</a>
+      <a href="email-status.html"><i class="fas fa-users"></i> Email Status</a>
+      <a href="locate.html"><i class="fas fa-map-marked-alt"></i> Find Cyber Cell</a>
+      <a href="feedback.html"><i class="fas fa-star"></i> Feedback</a>
+      <a href="setting.html"><i class="fas fa-gear"></i> Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" onclick="handleLogout(); return false;" class="logout-link">
+        <i class="fas fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="d-flex align-items-center">
+        <button type="button" id="sidebarCollapse">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h5 class="mb-0 ms-2">File a New Complaint</h5>
+      </div>
+      <span>Secure & Safe Portal</span>
+    </div>
+
+    <div class="container-fluid mt-4">
+
+      <!-- COMPLAINT FORM -->
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold py-3"
+          style="background: #e9f2ff; color: #0d6efd; border-bottom: 1px solid #cce5ff;">
+          <i class="fas fa-file-pen me-2"></i> Complaint Registration Form
+        </div>
+
+        <div class="card-body">
+          <form id="complaintForm">
+
+            <!-- SECTION 1: Personal Information -->
+            <div class="section-header">
+              <h6 class="mb-0"><i class="fas fa-user"></i> Personal Information</h6>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input type="text" name="complainant_name" class="form-control" id="full_name"
+                  placeholder="Enter your full name" autocomplete="off" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                <input type="email" name="complainant_email" class="form-control" id="email"
+                  placeholder="your.email@example.com" autocomplete="off" required>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                <input type="tel" name="complainant_mobile" class="form-control" id="mobile"
+                  placeholder="10-digit mobile" pattern="[0-9]{10}" autocomplete="off" required>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">City <span class="text-danger">*</span></label>
+                <input type="text" name="complainant_city" id="city" class="form-control" placeholder="Your city"
+                  required>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">State <span class="text-danger">*</span></label>
+                <select name="complainant_state" id="state" class="form-select" required>
+                  <option value="">Select State</option>
+                  <option>Andhra Pradesh</option>
+                  <option>Arunachal Pradesh</option>
+                  <option>Assam</option>
+                  <option>Bihar</option>
+                  <option>Chhattisgarh</option>
+                  <option>Goa</option>
+                  <option>Gujarat</option>
+                  <option>Haryana</option>
+                  <option>Himachal Pradesh</option>
+                  <option>Jharkhand</option>
+                  <option>Karnataka</option>
+                  <option>Kerala</option>
+                  <option>Madhya Pradesh</option>
+                  <option>Maharashtra</option>
+                  <option>Manipur</option>
+                  <option>Meghalaya</option>
+                  <option>Mizoram</option>
+                  <option>Nagaland</option>
+                  <option>Odisha</option>
+                  <option>Punjab</option>
+                  <option>Rajasthan</option>
+                  <option>Sikkim</option>
+                  <option>Tamil Nadu</option>
+                  <option>Telangana</option>
+                  <option>Tripura</option>
+                  <option>Uttar Pradesh</option>
+                  <option>Uttarakhand</option>
+                  <option>West Bengal</option>
+                  <option>Delhi</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Pincode <span class="text-danger">*</span></label>
+                <input type="text" name="complainant_pincode" id="pincode" class="form-control"
+                  placeholder="6-digit pincode" pattern="[0-9]{6}" maxlength="6" required>
+              </div>
+            </div>
+
+            <!-- SECTION 2: Crime Details -->
+            <div class="section-header mt-4">
+              <h6 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Crime Details</h6>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Crime Type <span class="text-danger">*</span></label>
+                <select name="category" class="form-select" required>
+                  <option value="">Select Crime Type</option>
+                  <option>Online Fraud</option>
+                  <option>Phishing</option>
+                  <option>Hacking</option>
+                  <option>Cyber Harassment</option>
+                  <option>Identity Theft</option>
+                  <option>Social Media Crime</option>
+                  <option>UPI/Payment Fraud</option>
+                  <option>Cyber Stalking</option>
+                  <option>Data Breach</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="col-md-3">
+                <label class="form-label">Incident Date <span class="text-danger">*</span></label>
+                <input type="date" name="incident_date" class="form-control" required>
+              </div>
+
+              <div class="col-md-3">
+                <label class="form-label">Incident Time <span class="optional-field">(Optional)</span></label>
+                <input type="time" name="incident_time" class="form-control">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Platform/Website Name <span class="optional-field">(Optional)</span></label>
+                <input type="text" name="platform_name" class="form-control"
+                  placeholder="e.g., WhatsApp, Facebook, Paytm">
+                <small class="text-muted">Where did the crime occur?</small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Amount Lost <span class="optional-field">(Optional, for financial
+                    crimes)</span></label>
+                <input type="number" name="amount_lost" class="form-control" placeholder="Enter amount in ₹" min="0"
+                  step="0.01">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Complaint Description <span class="text-danger">*</span></label>
+                <textarea name="description" class="form-control" rows="5"
+                  placeholder="Describe the incident in detail. Include what happened, when, and any other relevant information..."
+                  required></textarea>
+                <small class="text-muted">Be as detailed as possible. This helps our AI generate better legal
+                  reports.</small>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Upload Evidence <span class="optional-field">(Optional)</span></label>
+                <input type="file" name="evidence_files" id="evidence" class="form-control"
+                  accept="image/*,application/pdf,video/*" multiple>
+                <small class="text-muted">Screenshots, PDFs, videos (Max 10MB)</small>
+                <div id="uploadPreview" class="mt-2"></div>
+              </div>
+            </div>
+
+            <!-- SECTION 3: Suspect Information -->
+            <div class="section-header mt-4">
+              <h6 class="mb-0"><i class="fas fa-user-secret"></i> Suspect Information <span class="optional-field">(If
+                  Available)</span></h6>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Suspect Name <span class="optional-field">(Optional)</span></label>
+                <input type="text" name="suspect_name" class="form-control" placeholder="Name of suspect if known">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Suspect Contact <span class="optional-field">(Optional)</span></label>
+                <input type="text" name="suspect_contact" class="form-control"
+                  placeholder="Phone/Email/Social Media Handle">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Suspect Account Details <span class="optional-field">(Optional)</span></label>
+                <textarea name="suspect_account_details" class="form-control" rows="2"
+                  placeholder="Bank account, UPI ID, Payment app details, etc."></textarea>
+                <small class="text-muted">Any financial or online account details related to the suspect</small>
+              </div>
+            </div>
+
+            <div class="mt-4 d-grid">
+              <button type="submit" id="submitComplaint" class="btn btn-primary btn-lg">
+                <i class="fas fa-paper-plane"></i> Submit Complaint & Generate AI Report
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div id="complaintResult" class="mt-4"></div>
+
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Initialize Flatpickr for AM/PM Time Picker
+    flatpickr("input[name='incident_time']", {
+      enableTime: true,
+      noCalendar: true,
+      dateFormat: "h:i K", // h: Hour (1-12), i: Minute, K: AM/PM
+      time_24hr: false
+    });
+
+    // Explicitly clear personal info fields on load to override cache/auto-fill
+    // Small timeout ensures it happens after browser auto-fill
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('full_name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('mobile').value = '';
+        console.log('Fields explicitly cleared.');
+      }, 500);
+    });
+  </script>
+
+</body>
+
+</html>

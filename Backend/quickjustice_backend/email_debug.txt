@@ -1,0 +1,102 @@
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:06:46.044898+00:00 ---
+Import: pdf_generator was None (ImportError happened).
+Report: Found. Legal Letter Length: 2368
+Skipping PDF generation because import failed.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:07:37.334801+00:00 ---
+Import: pdf_generator was None (ImportError happened).
+Report: Found. Legal Letter Length: 2368
+Skipping PDF generation because import failed.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:08:05.520181+00:00 ---
+Import: pdf_generator was None (ImportError happened).
+Report: Found. Legal Letter Length: 2368
+Skipping PDF generation because import failed.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:08:31.730065+00:00 ---
+Import: pdf_generator was None (ImportError happened).
+Report: Found. Legal Letter Length: 2368
+Skipping PDF generation because import failed.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:11:11.695166+00:00 ---
+Import: pdf_generator was None (ImportError happened).
+Error: No module named 'reportlab'
+sys.path: ['C:\\Users\\Asus\\OneDrive\\Desktop\\project vs\\Backend\\quickjustice_backend', 'C:\\Users\\Asus\\AppData\\Local\\Programs\\Python\\Python313\\python313.zip', 'C:\\Users\\Asus\\AppData\\Local\\Programs\\Python\\Python313\\DLLs', 'C:\\Users\\Asus\\AppData\\Local\\Programs\\Python\\Python313\\Lib', 'C:\\Users\\Asus\\AppData\\Local\\Programs\\Python\\Python313', 'C:\\Users\\Asus\\OneDrive\\Desktop\\project vs\\.venv', 'C:\\Users\\Asus\\OneDrive\\Desktop\\project vs\\.venv\\Lib\\site-packages']
+Report: Found. Legal Letter Length: 2368
+Skipping PDF generation because import failed.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:14:41.420886+00:00 ---
+Import: pdf_generator imported successfully.
+Report: Found. Legal Letter Length: 2368
+Generating PDF with content length: 2368
+PDF Generated. Size: 4422 bytes.
+Attachment added to email object.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:17:34.018317+00:00 ---
+Import: pdf_generator imported successfully.
+Report: Found. Legal Letter Length: 2368
+Generating PDF with content length: 2368
+PDF Generated. Size: 4422 bytes.
+Attachment added to email object.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 41 at 2026-01-30 21:21:09.127023+00:00 ---
+Import: pdf_generator imported successfully.
+Report: Found. Legal Letter Length: 2368
+Generating PDF with content length: 2368
+PDF Generated. Size: 4422 bytes.
+Attachment added to email object.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 42 at 2026-01-31 18:20:49.718358+00:00 ---
+Import: pdf_generator imported successfully.
+Report: Found. Legal Letter Length: 2387
+Generating PDF with content length: 2387
+PDF Generated. Size: 4469 bytes.
+Attachment added to email object.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 1 at 2026-01-31 18:31:08.273777+00:00 ---
+Import: pdf_generator imported successfully.
+Report: Found. Legal Letter Length: 2539
+Generating PDF with content length: 2539
+PDF Generated. Size: 4549 bytes.
+Attachment added to email object.
+Sending email now...
+Email sent command executed.
+
+
+--- Email Request for Complaint 5 at 2026-02-02 08:17:11.744051+00:00 ---
+Import: pdf_generator imported successfully.
+Report: Found. Legal Letter Length: 2396
+Generating PDF with content length: 2396
+PDF Generated. Size: 4335 bytes.
+Attachment added to email object.
+Sending email now...
+Email sent command executed.

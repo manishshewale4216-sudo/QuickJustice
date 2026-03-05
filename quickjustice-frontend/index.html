@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>QUICKJUSTICE | AI Powered Cyber Crime Legal Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+    }
+
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 14px 0;
+    }
+
+    /* Enhanced Navigation Buttons */
+    .nav-btn {
+      padding: 8px 20px !important;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #fff;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #0b1c2d;
+      border: none;
+    }
+
+    .btn-light:hover {
+      background: #f8f9fa;
+      color: #0b1c2d;
+    }
+
+
+    .hero {
+      background: linear-gradient(135deg, #0b1c2d, #0d6efd);
+      background-attachment: fixed;
+      color: #fff;
+      padding: 200px 0 120px 0;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      /* Adjusted to normal size */
+      line-height: 1.2;
+    }
+
+    .hero .lead {
+      font-size: 1.2rem;
+      /* Adjusted to normal size */
+      margin-bottom: 30px;
+      text-align: justify;
+    }
+
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .card-custom {
+      border: 1px solid #cbd5e1;
+      /* Added visible border */
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+      transition: .3s;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-6px);
+    }
+
+    .icon {
+      font-size: 42px;
+      color: #0d6efd;
+    }
+
+    .badge-custom {
+      background: #e9f2ff;
+      color: #0d6efd;
+    }
+
+    footer {
+      background: #0b1c2d;
+      color: #adb5bd;
+    }
+
+    /* Hero Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-animate {
+      opacity: 0;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .delay-1 {
+      animation-delay: 0.1s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.3s;
+    }
+
+    .delay-4 {
+      animation-delay: 0.4s;
+    }
+
+    /* Floating Animation for Hero Image */
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .hero-float {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+  <link href="css/sidebar.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fa-solid fa-scale-balanced"></i> QUICKJUSTICE
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dashboard">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#our-services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modules">Modules</a></li>
+          <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="ms-lg-2 d-flex align-items-center gap-2">
+          <a href="login.html" class="btn btn-outline-light btn-sm nav-btn" id="loginNavBtn">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </a>
+          <a href="register.html" class="btn btn-light btn-sm nav-btn" id="registerNavBtn">
+            <i class="fas fa-user-plus"></i> Register
+          </a>
+          <a href="dashboard.html" class="btn btn-primary btn-sm nav-btn" id="dashboardNavBtn" style="display: none;">
+            <i class="fas fa-chart-line"></i> Dashboard
+          </a>
+          <button onclick="handleLogout(); return false;" class="btn btn-danger btn-sm nav-btn" id="logoutNavBtn"
+            style="display: none;">
+            <i class="fas fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero text-center" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-center text-lg-start">
+          <span class="badge badge-custom mb-3 hero-animate delay-1">AI + Cyber Law + Automation</span>
+          <h1 class="fw-bold mt-3 hero-animate delay-2">Quick Justice for Cyber Crime Investigation</h1>
+          <p class="lead mt-3 hero-animate delay-3">
+            QUICKJUSTICE helps victims of cyber crime generate legally valid complaints,
+            evidence summaries, and police-ready documents using Artificial Intelligence.
+          </p>
+          <div class="mt-4 hero-animate delay-4">
+            <a href="complaint.html" class="btn btn-light btn-lg me-2">File Cyber Complaint</a>
+            <a href="#process" class="btn btn-outline-light btn-lg">How It Works</a>
+          </div>
+        </div>
+        <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+          <div class="position-relative d-flex justify-content-center align-items-center"
+            style="height: 420px; width: 100%;">
+            <img id="hero-slideshow" src="assets/hero-1.png" alt="AI Tech" class="rounded-circle shadow-lg hero-float"
+              style="width: 400px; height: 400px; object-fit: cover; border: 8px solid rgba(255,255,255,0.8); transition: opacity 1.0s ease-in-out;">
+          </div>
+
+          <script>
+            document.addEventListener("DOMContentLoaded", function () {
+              const images = [
+                'assets/hero-1.png',
+                'assets/hero-2.png',
+                'assets/hero-3.png'
+              ];
+              let currentIndex = 0;
+              const imgElement = document.getElementById('hero-slideshow');
+
+              setInterval(() => {
+                // Fade out
+                imgElement.style.opacity = 0;
+
+                setTimeout(() => {
+                  // Change image
+                  currentIndex = (currentIndex + 1) % images.length;
+                  imgElement.src = images[currentIndex];
+                  // Fade in
+                  imgElement.style.opacity = 1;
+                }, 1000); // Wait for fade out to complete (1.0s)
+
+              }, 4000); // Change every 4 seconds (3s visible + 1s fade)
+            });
+          </script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ================= DASHBOARD / MAIN FEATURES ================= -->
+  <section class="section bg-light" id="dashboard">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-semibold">Main Features</h2>
+        <p class="text-muted">Access all core modules of QUICKJUSTICE from one place</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-3">
+          <a href="dashboard.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-gauge-high icon"></i>
+              <h5 class="mt-3 fw-bold">Overview</h5>
+              <p class="text-muted">Track total complaints, reports, and statuses</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-3">
+          <a href="complaint.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-pen-to-square icon"></i>
+              <h5 class="mt-3 fw-bold">File Complaint</h5>
+              <p class="text-muted">Submit new complaints with evidence uploads</p>
+            </div>
+          </a>
+        </div>
+
+
+
+        <div class="col-md-3">
+          <a href="AI analysis.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-robot icon"></i>
+              <h5 class="mt-3 fw-bold">AI Analysis</h5>
+              <p class="text-muted">Check AI classification and crime insights</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-3">
+          <a href="AI analysis.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-file-lines icon"></i>
+              <h5 class="mt-3 fw-bold">Generated Reports</h5>
+              <p class="text-muted">View AI-generated legal complaint letters</p>
+            </div>
+          </a>
+        </div>
+
+
+
+        <div class="col-md-3">
+          <a href="email-status.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-envelope-circle-check icon"></i>
+              <h5 class="mt-3 fw-bold">Email Delivery Status</h5>
+              <p class="text-muted">Track the successful delivery of your AI-generated legal reports.</p>
+            </div>
+          </a>
+        </div>
+
+
+        <div class="col-md-3">
+          <a href="locate.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-map-location-dot icon"></i>
+              <h5 class="mt-3 fw-bold">Find Nearest Cyber Cell</h5>
+              <p class="text-muted">Instantly locate nearby police stations and cyber crime cells.</p>
+            </div>
+          </a>
+        </div>
+
+
+        <div class="col-md-3">
+          <a href="setting.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-user-gear icon"></i>
+              <h5 class="mt-3 fw-bold">Account Settings</h5>
+              <p class="text-muted">Manage your profile details, security, and preferences.</p>
+            </div>
+          </a>
+        </div>
+
+
+        <div class="col-md-3">
+          <a href="feedback.html" class="text-decoration-none">
+            <div class="card card-custom p-4 text-center h-100">
+              <i class="fa-solid fa-comments icon"></i>
+              <h5 class="mt-3 fw-bold">Feedback</h5>
+              <p class="text-muted">Share your experience and help us improve.</p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section bg-white" id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left Side: Image / Illustration -->
+        <div class="col-lg-6 text-center mb-5 mb-lg-0">
+          <div class="position-relative">
+            <img src="project img about.png" alt="AI Cyber Crime" class="img-fluid rounded-4 shadow-lg"
+              style="max-height:450px; object-fit: cover;">
+            <!-- Decorative Element -->
+            <div class="position-absolute bg-primary rounded-circle opacity-10 top-0 start-0 translate-middle"
+              style="width: 100px; height: 100px; z-index: -1;"></div>
+            <div class="position-absolute bg-warning rounded-circle opacity-10 bottom-0 end-0 translate-middle"
+              style="width: 150px; height: 150px; z-index: -1;"></div>
+          </div>
+        </div>
+
+        <!-- Right Side: Text Content -->
+        <div class="col-lg-6 ps-lg-5">
+
+          <h2 class="fw-bold display-6 mb-4">Empowering Justice with AI</h2>
+          <p class="lead text-muted mb-4" style="text-align: justify;">
+            QUICKJUSTICE is a next-gen cyber crime assistance platform. We simplify the legal process for victims by
+            automating complaint drafting and evidence management.
+          </p>
+
+          <div class="row g-3">
+            <!-- Feature 1 -->
+            <div class="col-md-6">
+              <div class="d-flex align-items-center p-3 rounded bg-light h-100">
+                <div
+                  class="icon-wrapper bg-white text-primary rounded-circle border border-primary me-3 p-2 d-flex align-items-center justify-content-center"
+                  style="width: 50px; height: 50px;">
+                  <i class="fa-solid fa-shield-halved fa-lg"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Secure & Confidential</h6>
+                </div>
+              </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="col-md-6">
+              <div class="d-flex align-items-center p-3 rounded bg-light h-100">
+                <div
+                  class="icon-wrapper bg-white text-success rounded-circle border border-success me-3 p-2 d-flex align-items-center justify-content-center"
+                  style="width: 50px; height: 50px;">
+                  <i class="fa-solid fa-robot fa-lg"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">AI Powered Analysis</h6>
+                </div>
+              </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="col-md-6">
+              <div class="d-flex align-items-center p-3 rounded bg-light h-100">
+                <div
+                  class="icon-wrapper bg-white text-warning rounded-circle border border-warning me-3 p-2 d-flex align-items-center justify-content-center"
+                  style="width: 50px; height: 50px;">
+                  <i class="fa-solid fa-file-lines fa-lg"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Structured Complaints</h6>
+                </div>
+              </div>
+            </div>
+            <!-- Feature 4 -->
+            <div class="col-md-6">
+              <div class="d-flex align-items-center p-3 rounded bg-light h-100">
+                <div
+                  class="icon-wrapper bg-white text-danger rounded-circle border border-danger me-3 p-2 d-flex align-items-center justify-content-center"
+                  style="width: 50px; height: 50px;">
+                  <i class="fa-solid fa-envelope-open-text fa-lg"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Police-Ready Letters</h6>
+                </div>
+              </div>
+            </div>
+            <!-- Feature 5 -->
+            <div class="col-md-6">
+              <div class="d-flex align-items-center p-3 rounded bg-light h-100">
+                <div
+                  class="icon-wrapper bg-white text-info rounded-circle border border-info me-3 p-2 d-flex align-items-center justify-content-center"
+                  style="width: 50px; height: 50px;">
+                  <i class="fa-solid fa-clock fa-lg"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">24/7 Accessibility</h6>
+                </div>
+              </div>
+            </div>
+            <!-- Feature 6 -->
+            <div class="col-md-6">
+              <div class="d-flex align-items-center p-3 rounded bg-light h-100">
+                <div
+                  class="icon-wrapper bg-white text-dark rounded-circle border border-dark me-3 p-2 d-flex align-items-center justify-content-center"
+                  style="width: 50px; height: 50px;">
+                  <i class="fa-solid fa-lock fa-lg"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Evidence Protection</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= OUR SERVICES ================= -->
+  <!-- ================= OUR SERVICES ================= -->
+  <section class="section bg-light" id="our-services">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Our Services</h2>
+        <p class="text-muted">Simple help for your safety</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-8 text-start">
+          <div class="d-flex flex-column gap-4">
+            <!-- Service 1 -->
+            <div class="border-start border-4 border-primary ps-4 py-2">
+              <h5 class="fw-bold mb-2 text-primary">Legal Help & Consultation</h5>
+              <p class="text-muted mb-0" style="text-align: justify;">
+                We provide expert legal assistance for digital offenses, ensuring your complaints comply with the
+                Information Technology Act, 2000. Our team drafts precise legal documents to facilitate immediate action
+                by authorities.
+              </p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="border-start border-4 border-success ps-4 py-2">
+              <h5 class="fw-bold mb-2 text-success">Financial Fraud & Money Recovery</h5>
+              <p class="text-muted mb-0" style="text-align: justify;">
+                Specialized support for victims of online financial fraud, including UPI scams and phishing. We guide
+                you through the process of freezing fraudulent transactions and initiating recovery protocols with
+                banks.
+              </p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="border-start border-4 border-warning ps-4 py-2">
+              <h5 class="fw-bold mb-2 text-warning">Social Media Security & Recovery</h5>
+              <p class="text-muted mb-0" style="text-align: justify;">
+                Recover compromised accounts on platforms like Instagram and Facebook with our dedicated assistance. We
+                also help in reporting impersonation and removing unauthorized content to secure your digital identity.
+              </p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="border-start border-4 border-danger ps-4 py-2">
+              <h5 class="fw-bold mb-2 text-danger">Identity Theft Protection</h5>
+              <p class="text-muted mb-0" style="text-align: justify;">
+                Protect yourself against identity misuse and financial reputational damage. We assist in filing FIRs for
+                identity theft and implement measures to safeguard your personal documents from further exposure.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= MODULES ================= -->
+  <section class="section bg-white" id="modules">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Our Working Modules</h2>
+        <p class="text-muted">Explore the powerful tools and features of QuickJustice</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Module 1: Complaint Registration -->
+        <div class="col-md-4">
+          <div class="card card-custom p-4 border-0 shadow-sm hover-shadow h-100">
+            <div class="mb-4 text-primary">
+              <i class="fa-solid fa-file-pen fa-3x"></i>
+            </div>
+            <h5 class="fw-bold">Complaint Registration</h5>
+            <p class="text-muted mt-2" style="text-align: justify;">
+              Seamlessly register and submit your complaint with our guided forms. We capture all necessary incident
+              details accurately.
+            </p>
+          </div>
+        </div>
+
+        <!-- Module 2: AI Processing -->
+        <div class="col-md-4">
+          <div class="card card-custom p-4 border-0 shadow-sm hover-shadow h-100">
+            <div class="mb-4 text-success">
+              <i class="fa-solid fa-microchip fa-3x"></i>
+            </div>
+            <h5 class="fw-bold">AI Processing Engine</h5>
+            <p class="text-muted mt-2" style="text-align: justify;">
+              Our advanced AI analyzes your report instantly, identifying the crime type and mapping relevant legal
+              sections (IPC/IT Act).
+            </p>
+          </div>
+        </div>
+
+        <!-- Module 3: Legal Report & Download -->
+        <div class="col-md-4">
+          <div class="card card-custom p-4 border-0 shadow-sm hover-shadow h-100">
+            <div class="mb-4 text-warning">
+              <i class="fa-solid fa-file-pdf fa-3x"></i>
+            </div>
+            <h5 class="fw-bold">Instant Legal Reports</h5>
+            <p class="text-muted mt-2" style="text-align: justify;">
+              Generate and instantly download police-ready legal complaint letters in PDF format without wasting any
+              time.
+            </p>
+          </div>
+        </div>
+
+        <!-- Module 4: Cyber Cell Locator -->
+        <div class="col-md-4">
+          <div class="card card-custom p-4 border-0 shadow-sm hover-shadow h-100">
+            <div class="mb-4 text-danger">
+              <i class="fa-solid fa-map-location-dot fa-3x"></i>
+            </div>
+            <h5 class="fw-bold">Cyber Cell Locator</h5>
+            <p class="text-muted mt-2" style="text-align: justify;">
+              Find your nearest Cyber Crime Cell instantly using our integrated map and directory to take immediate
+              physical action.
+            </p>
+          </div>
+        </div>
+
+        <!-- Module 5: Email Status Check -->
+        <div class="col-md-4">
+          <div class="card card-custom p-4 border-0 shadow-sm hover-shadow h-100">
+            <div class="mb-4 text-info">
+              <i class="fa-solid fa-envelope-open-text fa-3x"></i>
+            </div>
+            <h5 class="fw-bold">Email Status Check</h5>
+            <p class="text-muted mt-2" style="text-align: justify;">
+              Track the status of your official complaint emails securely and get real-time updates on your case
+              progress.
+            </p>
+          </div>
+        </div>
+
+        <!-- Module 6: Faster Action Support -->
+        <div class="col-md-4">
+          <div class="card card-custom p-4 border-0 shadow-sm hover-shadow h-100">
+            <div class="mb-4 text-secondary">
+              <i class="fa-solid fa-bolt fa-3x"></i>
+            </div>
+            <h5 class="fw-bold">Rapid Action Support</h5>
+            <p class="text-muted mt-2" style="text-align: justify;">
+              Designed for speed. We help users perform faster actions, minimizing delays between the incident and legal
+              reporting.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section bg-light" id="process">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-semibold">How QUICKJUSTICE Working Process</h2>
+        <p class="text-muted">A clear, step-by-step path to justice</p>
+      </div>
+
+      <div class="row align-items-top text-center justify-content-center g-4">
+
+        <!-- Step 1: Register -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-primary d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-user-plus fa-3x text-primary"></i>
+            </div>
+            <h5 class="fw-bold">1. Quick Register</h5>
+
+            <!-- Arrow (Visible on XL screens) -->
+            <div class="d-none d-xl-block position-absolute text-primary opacity-50"
+              style="top: 25px; right: -75px; z-index: 0;">
+              <i class="fa-solid fa-arrow-right fa-4x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Login (New) -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-secondary d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-right-to-bracket fa-3x text-secondary"></i>
+            </div>
+            <h5 class="fw-bold">2. Secure Login</h5>
+
+            <!-- Arrow -->
+            <div class="d-none d-xl-block position-absolute text-secondary opacity-50"
+              style="top: 25px; right: -75px; z-index: 0;">
+              <i class="fa-solid fa-arrow-right fa-4x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Submit -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-primary d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-file-pen fa-3x text-primary"></i>
+            </div>
+            <h5 class="fw-bold">3. File Complaint</h5>
+
+            <!-- Arrow -->
+            <div class="d-none d-xl-block position-absolute text-primary opacity-50"
+              style="top: 25px; right: -75px; z-index: 0;">
+              <i class="fa-solid fa-arrow-right fa-4x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: AI -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-success d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-microchip fa-3x text-success"></i>
+            </div>
+            <h5 class="fw-bold">4. AI Analysis</h5>
+            <!-- No Arrow on last item of row 1 -->
+          </div>
+        </div>
+
+        <!-- Step 5: Report -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-warning d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-file-pdf fa-3x text-warning"></i>
+            </div>
+            <h5 class="fw-bold">5. Legal Report</h5>
+
+            <!-- Arrow -->
+            <div class="d-none d-xl-block position-absolute text-warning opacity-50"
+              style="top: 25px; right: -75px; z-index: 0;">
+              <i class="fa-solid fa-arrow-right fa-4x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6: Status -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-info d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-envelope-open-text fa-3x text-info"></i>
+            </div>
+            <h5 class="fw-bold">6. Email Status Check</h5>
+
+            <!-- Arrow -->
+            <div class="d-none d-xl-block position-absolute text-info opacity-50"
+              style="top: 25px; right: -75px; z-index: 0;">
+              <i class="fa-solid fa-arrow-right fa-4x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 7: Locate -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-danger d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-map-location-dot fa-3x text-danger"></i>
+            </div>
+            <h5 class="fw-bold">7. Find Location for Help</h5>
+
+            <!-- Arrow -->
+            <div class="d-none d-xl-block position-absolute text-danger opacity-50"
+              style="top: 25px; right: -75px; z-index: 0;">
+              <i class="fa-solid fa-arrow-right fa-4x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 8: Action/Justice (New) -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex flex-column align-items-center position-relative">
+            <div
+              class="rounded-circle bg-white border border-3 border-dark d-flex align-items-center justify-content-center shadow mb-4 position-relative z-1"
+              style="width: 110px; height: 110px;">
+              <i class="fa-solid fa-gavel fa-3x text-dark"></i>
+            </div>
+            <h5 class="fw-bold">8. Get Justice</h5>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Hover effect for cards */
+    .hover-shadow:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+
+  <!-- ================= AI WORKING MODULE ================= -->
+  <section class="section bg-white" id="ai-working">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- Left Side: AI Image -->
+        <div class="col-md-6 text-center mb-4 mb-md-0">
+          <img src="assets/ai-report.png" alt="AI Legal Report Generation" class="img-fluid rounded shadow-lg"
+            style="max-height:360px;">
+        </div>
+
+        <!-- Right Side: AI Content -->
+        <div class="col-md-6">
+          <h2 class="fw-bold">AI Complaint Analysis Engine</h2>
+
+          <p class="mt-3 text-muted" style="text-align: justify;">
+            The AI engine automatically analyzes the cyber crime complaint
+            submitted by the user using advanced Natural Language Processing.
+          </p>
+
+          <p class="text-muted" style="text-align: justify;">
+            It extracts key information, identifies the nature of the offence,
+            and understands the incident based only on user-provided data.
+          </p>
+
+          <p class="text-muted" style="text-align: justify;">
+            After analysis, the AI generates a detailed investigation-ready report
+            and prepares a legally structured complaint letter accordingly.
+          </p>
+
+          <p class="text-muted" style="text-align: justify;">
+            The generated report and letter are securely delivered to the user’s
+            registered email address without any manual intervention.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section bg-white" id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h3>Contact & Support</h3>
+          <p>Need help? Our support team is available.</p>
+          <p><strong>Email:</strong> support@quickjustice.in</p>
+          <p><strong>Helpline:</strong> +91-9552913580</p>
+        </div>
+        <div class="col-md-6">
+          <form id="contactForm">
+            <input class="form-control mb-2" name="name" placeholder="Name" required>
+            <input class="form-control mb-2" name="email" type="email" placeholder="Email" required>
+            <input class="form-control mb-2" name="mobile" type="tel" placeholder="Mobile Number" pattern="[0-9]{10}"
+              title="Ten digits code" required>
+            <textarea class="form-control mb-2" name="message" placeholder="Message" required></textarea>
+            <button type="submit" class="btn btn-primary" id="contactSubmit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <p class="mb-1">© 2026 QUICKJUSTICE | AI Cyber Crime Legal Platform</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

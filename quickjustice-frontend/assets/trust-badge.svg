@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="60" viewBox="0 0 140 60">
+  <rect rx="8" width="140" height="60" fill="#0d6efd"/>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="12">
+    <text x="16" y="22" font-weight="700">Trusted</text>
+    <text x="16" y="40" opacity="0.9">by CyberHelp NGO</text>
+  </g>
+  <g transform="translate(110,12)" fill="#fff">
+    <circle cx="14" cy="14" r="14" opacity="0.18"/>
+    <path d="M9 14l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

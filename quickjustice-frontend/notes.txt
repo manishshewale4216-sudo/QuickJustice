@@ -1,0 +1,7 @@
+Next steps for full project:
+- Create Django project and REST endpoints
+- Implement secure auth (djoser or custom JWT)
+- Implement file upload API with virus scanning (clamav)
+- Integrate ChatGPT API + NLP analysis service
+- Hook email sending via transactional provider (SendGrid/Mailgun)
+- Add database migrations (MySQL) and models

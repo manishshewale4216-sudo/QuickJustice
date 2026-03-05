@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>QUICKJUSTICE | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px 30px;
+            display: none;
+            /* Hidden until auth check */
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 769px) {
+            .main-content.active {
+                margin-left: 280px;
+            }
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 768px) {
+            .main-content.active {
+                margin-left: 0;
+            }
+
+            #sidebarOverlay {
+                display: none;
+                position: fixed;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                top: 0;
+                left: 0;
+            }
+
+            #sidebarOverlay.active {
+                display: block;
+            }
+        }
+
+        #sidebarCollapse {
+            background: none;
+            border: none;
+            color: #333;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: #fff;
+            padding: 15px 25px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #333;
+        }
+
+        .topbar h5 {
+            color: #333;
+            margin: 0;
+        }
+
+        /* CARDS */
+        .card {
+            background: #fff;
+            border: 1px solid #cbd5e1 !important;
+            /* Added visible border */
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .card-header {
+            background: #f8f9fa !important;
+            border-bottom: 1px solid #dee2e6 !important;
+            color: #333 !important;
+        }
+
+        .table {
+            color: #333 !important;
+        }
+
+        .table-light {
+            --bs-table-bg: #f8f9fa !important;
+            --bs-table-color: #333 !important;
+            border-color: #dee2e6 !important;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(0, 0, 0, 0.02) !important;
+        }
+
+        td {
+            border-bottom-color: #eee !important;
+        }
+    </style>
+<link href="css/sidebar.css" rel="stylesheet"></head>
+
+<body>
+    <div id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand d-flex justify-content-center">
+            <a href="index.html"
+                class="btn btn-primary fw-bold w-100 py-3 d-flex align-items-center justify-content-center gap-2 rounded-3 shadow-sm"
+                style="font-size: 1.2rem;">
+                <i class="fas fa-scale-balanced"></i> QUICKJUSTICE
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="admin_panel.html" class="active"><i class="fas fa-user-shield"></i> Admin Panel</a>
+            <a href="complaint.html"><i class="fas fa-file-signature"></i> File Complaint</a>
+            <a href="email-status.html"><i class="fas fa-users"></i> Email Status</a>
+            <a href="setting.html"><i class="fas fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" onclick="handleLogout(); return false;" class="logout-link">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="d-flex align-items-center">
+                <button type="button" id="sidebarCollapse">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h5>Admin Management Panel</h5>
+            </div>
+            <div>
+                <span class="badg bg-danger text-white px-3 py-1 rounded me-2">ADMIN MODE</span>
+                <a href="index.html" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-arrow-left"></i> Home
+                </a>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="container-fluid mt-4">
+
+            <!-- SYSTEM STATS -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <h6 class="card-title">Total Users</h6>
+                            <h2 id="totalUsers">-</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h6 class="card-title">Email Success</h6>
+                            <h2 id="emailSuccess">-</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body">
+                            <h6 class="card-title">Email Failed</h6>
+                            <h2 id="emailFailed">-</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <h6 class="card-title">Delivery Rate</h6>
+                            <h2 id="successRate">%</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USERS MANAGEMENT -->
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0"><i class="fas fa-users-cog text-primary"></i> Registered Users</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Joined Date</th>
+                                    <th>Complaints</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <!-- Loaded via JS -->
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALL COMPLAINTS VIEW -->
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0"><i class="fas fa-list-alt text-warning"></i> Recent System Complaints
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive" style="max-height: 400px; overflow-y:auto;">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tracking ID</th>
+                                    <th>User</th>
+                                    <th>Category</th>
+                                    <th>Email Status</th>
+                                    <th>Sent At</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaintsTable">
+                                <!-- Loaded via JS -->
+                                <tr>
+                                    <td colspan="5" class="text-center">Loading complaints...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Need to check specific admin permission here in addition to general auth check in main.js
+            checkAdminAccess();
+        });
+
+        function checkAdminAccess() {
+            // We can check local storage for role first for speed, but real check is API fail
+            const userRole = sessionStorage.getItem('user_role');
+            // This is optimistic UI, backend will reject actual calls if not admin
+
+            loadAdminData();
+        }
+
+        function loadAdminData() {
+            // 1. Load User List
+            $.ajax({
+                url: 'http://127.0.0.1:8000/api/users/',
+                type: 'GET',
+                xhrFields: { withCredentials: true },
+                success: function (users) {
+                    const tbody = $('#usersTable');
+                    tbody.empty();
+
+                    users.forEach(user => {
+                        const date = new Date(user.date_joined).toLocaleDateString();
+                        const tr = `
+                        <tr>
+                            <td>#${user.id}</td>
+                            <td class="fw-bold">${user.full_name}</td>
+                            <td>${user.email}</td>
+                            <td>${user.mobile}</td>
+                            <td>${date}</td>
+                            <td><span class="badge bg-secondary">${user.complaint_count}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-danger delete-user-btn" data-id="${user.id}" data-name="${user.full_name}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                        tbody.append(tr);
+                    });
+                },
+                error: function (err) {
+                    if (err.status === 403) {
+                        $('body').html('<div class="d-flex align-items-center justify-content-center vh-100 flex-column"> <h1><i class="fas fa-shield-halved text-danger"></i> Access Denied</h1> <p>You do not have administrative privileges.</p> <a href="dashboard.html" class="btn btn-primary">Return to Dashboard</a> </div>');
+                    } else {
+                        $('#usersTable').html('<tr><td colspan="7" class="text-danger text-center">Failed to load users. Backend may be offline.</td></tr>');
+                    }
+                }
+            });
+
+            // 2. Load Email/Complaint Status (reusing the email-status API as it has good aggregated data)
+            $.ajax({
+                url: 'http://127.0.0.1:8000/api/email-status/',
+                type: 'GET',
+                xhrFields: { withCredentials: true },
+                success: function (data) {
+                    // Update Stats
+                    $('#totalUsers').text(data.statistics.total_users || 0);
+                    $('#emailSuccess').text(data.statistics.emails_sent_success || 0);
+                    $('#emailFailed').text(data.statistics.emails_sent_failed || 0);
+                    $('#successRate').text(data.statistics.success_rate + '%');
+
+                    // Update Complaint Table (this API returns recent complaints too)
+                    const tbody = $('#complaintsTable');
+                    tbody.empty();
+
+                    if (data.complaints && data.complaints.length > 0) {
+                        data.complaints.forEach(comp => {
+                            const statusBadge = comp.email_status
+                                ? '<span class="badge bg-success">Success</span>'
+                                : '<span class="badge bg-danger">Pending/Failed</span>';
+
+                            const time = comp.last_email_sent_at
+                                ? new Date(comp.last_email_sent_at).toLocaleString()
+                                : '-';
+
+                            const tr = `
+                            <tr>
+                                <td><small>${comp.tracking_id}</small></td>
+                                <td>${comp.user_full_name}<br><small class="text-muted">${comp.user_email}</small></td>
+                                <td>${comp.category}</td>
+                                <td>${statusBadge}</td>
+                                <td>${time}</td>
+                            </tr>
+                        `;
+                            tbody.append(tr);
+                        });
+                    } else {
+                        tbody.html('<tr><td colspan="5" class="text-center">No complaints records found.</td></tr>');
+                    }
+                }
+            });
+        }
+
+        // Delete User Handler
+        $(document).on('click', '.delete-user-btn', function () {
+            const userId = $(this).data('id');
+            const userName = $(this).data('name');
+
+            Swal.fire({
+                title: 'Delete User?',
+                text: `Permanently delete ${userName} and all their data?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                confirmButtonText: 'Yes, Delete'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: `http://127.0.0.1:8000/api/users/${userId}/delete/`,
+                        type: 'DELETE',
+                        xhrFields: { withCredentials: true },
+                        success: function () {
+                            Swal.fire('Deleted', 'User removed.', 'success');
+                            loadAdminData(); // Refresh list
+                        },
+                        error: function (err) {
+                            Swal.fire('Error', 'Failed to delete user.', 'error');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+

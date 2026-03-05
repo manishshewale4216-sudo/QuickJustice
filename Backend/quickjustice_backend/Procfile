@@ -1,0 +1,1 @@
+web: gunicorn quickjustice_backend.wsgi

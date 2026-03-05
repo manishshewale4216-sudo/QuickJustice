@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickJustice - Quick Start</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .status {
+            background: #10b981;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .status.checking {
+            background: #f59e0b;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .link-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .link-card h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .link-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .api-link {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+        }
+
+        .admin-link {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .info {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info li {
+            padding: 5px 0;
+            color: #555;
+        }
+
+        .info li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+    </style>
+<link href="css/sidebar.css" rel="stylesheet"></head>
+
+<body>
+    <div class="container">
+        <h1>🚀 QuickJustice</h1>
+        <p class="subtitle">AI-Powered Cyber Crime Investigation System</p>
+
+        <div class="status" id="server-status">
+            <span id="status-text">🔄 Checking server status...</span>
+        </div>
+
+        <div class="section">
+            <h2>📱 Frontend Pages</h2>
+            <div class="links">
+                <a href="index.html" class="link-card">
+                    <h3>🏠 Login</h3>
+                    <p>Main login page</p>
+                </a>
+                <a href="register.html" class="link-card">
+                    <h3>📝 Register</h3>
+                    <p>Create new account</p>
+                </a>
+                <a href="dashboard.html" class="link-card">
+                    <h3>📊 Dashboard</h3>
+                    <p>User dashboard</p>
+                </a>
+                <a href="complaint.html" class="link-card">
+                    <h3>📋 File Complaint</h3>
+                    <p>Submit new complaint</p>
+                </a>
+                <a href="AI analysis.html" class="link-card">
+                    <h3>🤖 AI Analysis</h3>
+                    <p>View AI reports</p>
+                </a>
+                <a href="setting.html" class="link-card">
+                    <h3>⚙️ Settings</h3>
+                    <p>Account settings</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Backend & Admin</h2>
+            <div class="links">
+                <a href="http://127.0.0.1:8000/" target="_blank" class="link-card api-link">
+                    <h3>🌐 API Home</h3>
+                    <p>Backend API info</p>
+                </a>
+                <a href="http://127.0.0.1:8000/admin/" target="_blank" class="link-card admin-link">
+                    <h3>👨‍💼 Admin Panel</h3>
+                    <p>Django admin</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="info">
+                <h3>ℹ️ Quick Start Instructions</h3>
+                <ul>
+                    <li>Backend server is running on http://127.0.0.1:8000/</li>
+                    <li>Click any frontend page above to get started</li>
+                    <li>Register a new account or login with existing credentials</li>
+                    <li>File complaints and view AI-generated legal reports</li>
+                    <li>Access admin panel for user management</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check server status
+        fetch('http://127.0.0.1:8000/')
+            .then(response => response.json())
+            .then(data => {
+                const statusEl = document.getElementById('server-status');
+                const statusText = document.getElementById('status-text');
+                statusEl.className = 'status';
+                statusText.textContent = `✅ Backend Server Online - ${data.message}`;
+            })
+            .catch(error => {
+                const statusEl = document.getElementById('server-status');
+                const statusText = document.getElementById('status-text');
+                statusEl.style.background = '#ef4444';
+                statusText.textContent = '❌ Backend Server Offline - Please start the server';
+            });
+    </script>
+</body>
+
+</html>
+

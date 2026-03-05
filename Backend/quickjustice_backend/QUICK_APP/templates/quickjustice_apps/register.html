@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Register | QUICKJUSTICE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .register-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 15px;
+      padding: 40px;
+      max-width: 650px;
+      width: 100%;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      animation: slideUp 0.8s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .brand i {
+      font-size: 42px;
+      color: #0d6efd;
+    }
+
+    .brand h3 {
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      border-radius: 8px;
+      font-weight: 500;
+      padding: 10px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6c757d;
+    }
+
+    .hint {
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+  <div class="brand">
+    <i class="fas fa-user-shield"></i>
+    <h3>QUICKJUSTICE</h3>
+    <p class="text-muted">Create Secure Account</p>
+  </div>
+
+  <form id="registerForm">
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" placeholder="Enter full name" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Mobile Number</label>
+        <input type="tel" class="form-control" placeholder="10-digit mobile number" required>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-control" placeholder="official@email.com" required>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6 position-relative">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="Strong password" required>
+        <i class="fa fa-eye password-toggle" onclick="togglePassword('password')"></i>
+      </div>
+
+      <div class="col-md-6 position-relative">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" id="confirm" class="form-control" placeholder="Re-enter password" required>
+        <i class="fa fa-eye password-toggle" onclick="togglePassword('confirm')"></i>
+      </div>
+    </div>
+
+    <p class="text-muted hint mt-2">
+      Password must contain uppercase, lowercase, number & symbol.
+    </p>
+
+    <div class="mt-3">
+      <small class="text-muted">
+        CAPTCHA will be enabled during backend integration for security.
+      </small>
+    </div>
+
+    <div class="d-grid mt-4">
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Register Securely
+      </button>
+    </div>
+
+  </form>
+
+  <div class="text-center mt-4">
+    <span class="text-muted">Already have an account?</span>
+    <a href="login.html" class="fw-semibold text-decoration-none">Login</a>
+  </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+  function togglePassword(id) {
+    const field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+  }
+
+  $("#registerForm").on("submit", function(e){
+    e.preventDefault();
+    alert("Registration request submitted (Backend integration pending)");
+  });
+</script>
+
+</body>
+</html>

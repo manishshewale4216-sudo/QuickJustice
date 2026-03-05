@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Cyber Crime Locator | QUICKJUSTICE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="css/sidebar.css" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            /* Light glass */
+            --glass-border: rgba(255, 255, 255, 0.3);
+            
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* Adjust Main Content */
+        .main-wrapper {
+            margin-left: 0;
+            /* Full default */
+            flex-grow: 1;
+            position: relative;
+            height: 100vh;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 769px) {
+            .main-wrapper.active {
+                margin-left: 280px;
+            }
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 768px) {
+            .main-wrapper.active {
+                margin-left: 0;
+            }
+
+            #sidebarOverlay {
+                display: none;
+                position: fixed;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                top: 0;
+                left: 0;
+            }
+
+            #sidebarOverlay.active {
+                display: block;
+            }
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* GLASS MORPHIC OVERLAYS */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            z-index: 1000;
+            position: absolute;
+            transition: transform 0.3s ease;
+        }
+
+        /* SEARCH BAR OVERLAY */
+        .search-container {
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 450px;
+            padding: 5px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .search-container input:focus {
+            outline: none;
+        }
+
+        /* STATION INFO CARD */
+        .info-card {
+            bottom: 30px;
+            left: 290px;
+            /* Offset to not overlap with sidebar */
+            width: 320px;
+            /* Reduced from 380px */
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-card h6 {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .info-card p {
+            color: #555;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .btn-directions {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-directions:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+            color: white;
+        }
+
+        .btn-directions.disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* FLOATING ACTION BUTTON */
+        .fab-locate {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #dee2e6;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #0d6efd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .fab-locate:hover {
+            transform: scale(1.1);
+            background: #f8fafc;
+        }
+
+        /* CUSTOM MAP TOOLBAR OVERRIDE */
+        .leaflet-top.leaflet-left {
+            top: 75px;
+            /* Moved down to avoid toggle button */
+            left: 20px;
+        }
+
+        .leaflet-bar {
+            border: none !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+            border-radius: 12px !important;
+            overflow: hidden;
+        }
+
+        .leaflet-bar a {
+            background: #fff !important;
+            backdrop-filter: blur(8px) !important;
+            color: #333 !important;
+            border-bottom: 1px solid #dee2e6 !important;
+        }
+
+        /* Sidebar Transition */
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-260px);
+        }
+
+        .main-wrapper {
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-wrapper.expanded {
+            margin-left: 0 !important;
+        }
+
+        .sidebar-opener {
+            position: absolute;
+            top: 25px;
+            left: 20px;
+            z-index: 1001;
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Shift Map tools when sidebar is open vs closed */
+        .leaflet-left {
+            transition: left 0.3s ease;
+        }
+
+        /* Adjust Info Card position when sidebar moves */
+        .info-card {
+            transition: left 0.3s ease;
+        }
+
+        /* Better Map Controls */
+        .leaflet-control-zoom {
+            border: none !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .leaflet-control-zoom a {
+            background: #1e293b !important;
+            color: #f8fafc !important;
+            border-radius: 8px !important;
+            width: 36px !important;
+            height: 36px !important;
+            line-height: 36px !important;
+            margin-bottom: 5px !important;
+        }
+
+        /* Full screen adjustments */
+        #map {
+            width: 100%;
+            height: 100vh;
+            background: #e5e9ec;
+            /* Fallback color */
+        }
+    </style>
+    <link href="css/sidebar.css" rel="stylesheet">
+</head>
+
+<body>
+    <div id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand d-flex justify-content-center">
+            <a href="index.html"
+                class="btn btn-primary fw-bold w-100 py-3 d-flex align-items-center justify-content-center gap-2 rounded-3 shadow-sm"
+                style="font-size: 1.2rem;">
+                <i class="fas fa-scale-balanced"></i> QUICKJUSTICE
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="complaint.html"><i class="fas fa-file-signature"></i> File Complaint</a>
+            <a href="AI analysis.html"><i class="fas fa-folder-open"></i> AI Analysis</a>
+            <a href="email-status.html"><i class="fas fa-users"></i> Email Status</a>
+            <a href="locate.html" class="active"><i class="fas fa-map-marked-alt"></i> Find Cyber Cell</a>
+            <a href="feedback.html"><i class="fas fa-star"></i> Feedback</a>
+            <a href="setting.html"><i class="fas fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" onclick="handleLogout(); return false;" class="logout-link">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper main-content" style="padding:0; margin-left:0;">
+        <!-- .main-content class added for JS selector compatibility -->
+
+        <!-- Sidebar Toggle Button (Floating or Top) -->
+        <button type="button" id="sidebarCollapse" class="btn btn-light shadow-sm"
+            style="position: absolute; top: 25px; left: 20px; z-index: 1002; border-radius: 8px; background: #fff; border: 1px solid #dee2e6; color: #333;">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- SEARCH BOX -->
+        <div class="glass-panel search-container">
+            <i class="fas fa-search text-muted me-2"></i>
+            <input type="text" placeholder="Search for nearby cities or states..." id="cityInput">
+        </div>
+
+        <!-- MAP CONTAINER -->
+        <div id="map"></div>
+
+        <!-- STATION INFO CARD -->
+        <div class="glass-panel info-card" id="stationInfo">
+            <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 me-2">
+                    <i class="fas fa-shield-halved me-1"></i> Nearest Cell
+                </span>
+                <span class="text-muted small" id="stationDistance">-- km away</span>
+            </div>
+            <h5 id="stationName" class="fw-bold text-dark">Locate Nearest Cell</h5>
+            <p id="stationAddress">Grant location permission to find the closest cyber crime investigation station to
+                your current position.</p>
+            <a href="#" id="gmapLink" target="_blank" class="btn-directions disabled">
+                <i class="fas fa-diamond-turn-right"></i> Navigate with Google Maps
+            </a>
+        </div>
+
+        <!-- FAB LOCATE -->
+        <div class="fab-locate" onclick="locateUser()" title="Find My Location">
+            <i class="fas fa-crosshairs"></i>
+        </div>
+
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Initialize Map
+        var map = L.map('map', {
+            zoomControl: false,
+            zoomAnimation: true,
+            markerZoomAnimation: true,
+            fadeAnimation: true,
+            scrollWheelZoom: true,
+            zoomSnap: 0.25,
+            wheelPxPerZoomLevel: 120,
+            dragging: true,
+            keyboard: true,
+            touchZoom: true,
+            doubleClickZoom: true
+        }).setView([20.5937, 78.9629], 5);
+
+        // Layers
+        var streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap',
+            maxZoom: 19
+        });
+
+        var satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: '&copy; Esri',
+            maxZoom: 18
+        });
+
+        streetLayer.addTo(map); // Default
+
+        // Layer Control
+        var baseMaps = {
+            "Street View": streetLayer,
+            "Satellite View": satelliteLayer
+        };
+        L.control.layers(baseMaps, null, { position: 'bottomright' }).addTo(map);
+
+        // Zoom Control
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+        // Sidebar Toggle Logic
+        function toggleSidebar() {
+            $('#sidebar').toggleClass('collapsed');
+            $('.main-wrapper').toggleClass('expanded');
+
+            if ($('#sidebar').hasClass('collapsed')) {
+                $('#sidebarOpener').fadeIn();
+                // Adjust map components
+                $('.info-card').css('left', '30px');
+            } else {
+                $('#sidebarOpener').fadeOut();
+                // Adjust map components
+                $('.info-card').css('left', '290px');
+            }
+
+            // Allow transition to finish then update map size
+            setTimeout(() => { map.invalidateSize(); }, 300);
+        }
+
+        var userMarker = null;
+        var stationMarkers = [];
+
+        // Custom Icons
+        var userIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        var policeIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        async function locateUser() {
+            if (navigator.geolocation) {
+                // Show non-blocking toast
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                });
+
+                Toast.fire({
+                    icon: 'info',
+                    title: 'Locating...',
+                    text: 'Fetching your position'
+                });
+
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    Swal.close(); // Close loading
+                    var lat = position.coords.latitude;
+                    var lng = position.coords.longitude;
+                    var userLoc = [lat, lng];
+
+                    updateMap(userLoc);
+
+                }, function (err) {
+                    Swal.close(); // Close loading
+                    console.warn("Geolocation Access:", err.message);
+
+                    let errorMsg = 'Could not access location.';
+                    let errorTitle = 'Location Error';
+
+                    if (err.code === 1) { // PERMISSION_DENIED
+                        errorTitle = 'Permission Blocked';
+                        errorMsg = 'Please click the <b>Lock Icon 🔒</b> in your address bar and set Location to <b>"Allow"</b>. Then refresh the page.';
+                    } else if (err.code === 2) { // POSITION_UNAVAILABLE
+                        errorMsg = 'Location information is unavailable.';
+                    } else if (err.code === 3) { // TIMEOUT
+                        errorMsg = 'The request to get user location timed out.';
+                    }
+
+                    Swal.fire({
+                        html: `
+                            <div class="d-flex flex-column align-items-center mb-3">
+                                <i class="fas fa-location-cross fa-3x text-danger mb-3"></i>
+                                <h4 class="fw-bold text-dark">${errorTitle}</h4>
+                                <p class="text-muted text-center mb-0">${errorMsg}</p>
+                            </div>
+                        `,
+                        showCloseButton: false,
+                        showCancelButton: true,
+                        confirmButtonText: 'Enter Manually',
+                        cancelButtonText: 'Close',
+                        confirmButtonColor: '#0d6efd',
+                        cancelButtonColor: '#6c757d',
+                        buttonsStyling: false,
+                        customClass: {
+                            popup: 'rounded-4 p-4',
+                            confirmButton: 'btn btn-primary rounded-pill px-4 ms-2 fw-bold',
+                            cancelButton: 'btn btn-light rounded-pill px-4 me-2 fw-bold text-secondary'
+                        },
+                        reverseButtons: true
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            promptForManualLocation();
+                        }
+                    });
+                }, {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                });
+            } else {
+                Swal.fire('Error', 'Geolocation is not supported by this browser.', 'error');
+            }
+        }
+
+        function updateMap(userLoc) {
+            // Update Map
+            map.setView(userLoc, 13);
+
+            if (userMarker) map.removeLayer(userMarker);
+            userMarker = L.marker(userLoc, { icon: userIcon }).addTo(map)
+                .bindPopup("<b>You are here</b>").openPopup();
+
+            // Find Simulated Nearby Stations
+            findNearbyStations(userLoc[0], userLoc[1]);
+        }
+
+        async function promptForManualLocation(inputCity = null) {
+            let city = inputCity;
+
+            if (!city) {
+                const { value: enteredCity } = await Swal.fire({
+                    title: 'Enter your City',
+                    input: 'text',
+                    inputLabel: 'We will find the nearest cyber cell based on your city.',
+                    inputPlaceholder: 'e.g. Mumbai, Delhi',
+                    showCancelButton: true
+                });
+                city = enteredCity;
+            }
+
+            if (city) {
+                // Determine mock coordinates based on input (Mock logic for demo)
+                let lat = 20.5937; // Default India
+                let lng = 78.9629;
+                let found = true;
+
+                const c = city.toLowerCase();
+
+                // EXTENDED DATABASE OF INDIAN CITIES
+                if (c.includes('mumbai')) { lat = 19.0760; lng = 72.8777; }
+                else if (c.includes('delhi') || c.includes('new delhi')) { lat = 28.6139; lng = 77.2090; }
+                else if (c.includes('bangalore') || c.includes('bengaluru')) { lat = 12.9716; lng = 77.5946; }
+                else if (c.includes('pune')) { lat = 18.5204; lng = 73.8567; }
+                else if (c.includes('hyderabad')) { lat = 17.3850; lng = 78.4867; }
+                else if (c.includes('chennai')) { lat = 13.0827; lng = 80.2707; }
+                else if (c.includes('kolkata')) { lat = 22.5726; lng = 88.3639; }
+                else if (c.includes('ahmedabad')) { lat = 23.0225; lng = 72.5714; }
+                else if (c.includes('jaipur')) { lat = 26.9124; lng = 75.7873; }
+                else if (c.includes('lucknow')) { lat = 26.8467; lng = 80.9462; }
+                else {
+                    found = false;
+                    Swal.fire('City Not Found', 'Showing default view. Try a major city like Mumbai, Delhi, or Bangalore.', 'warning');
+                }
+
+                if (found) {
+                    updateMap([lat, lng]);
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Location Set',
+                        text: `Showing cyber cells near ${city}`,
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                }
+            }
+        }
+
+        function findNearbyStations(lat, lng) {
+            // Clear old markers
+            stationMarkers.forEach(m => map.removeLayer(m));
+            stationMarkers = [];
+
+            // Simulate 3 nearby stations around the user
+            var stations = [
+                { name: "District Cyber Crime Cell", addr: "Police Headquarters, Main Road", lat: lat + 0.015, lng: lng + 0.005, dist: "2.1" },
+                { name: "Central Police Station", addr: "Near City Center", lat: lat - 0.02, lng: lng - 0.01, dist: "4.5" },
+                { name: "IT Park Police Outpost", addr: "Tech Park, Block B", lat: lat + 0.005, lng: lng - 0.02, dist: "1.8" }
+            ];
+
+            // Sort by distance (simulated)
+            stations.sort((a, b) => a.dist - b.dist);
+
+            // Add markers
+            stations.forEach(function (st, index) {
+                var marker = L.marker([st.lat, st.lng], { icon: policeIcon }).addTo(map)
+                    .bindPopup(`<b>${st.name}</b><br>${st.addr}`);
+
+                stationMarkers.push(marker);
+
+                // Update glass panel with the closest one
+                if (index === 0) {
+                    $('#stationName').text(st.name);
+                    $('#stationAddress').text(st.addr);
+                    $('#stationDistance').text(`${st.dist} km away`);
+                    $('#gmapLink').removeClass('disabled').attr('href', `https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lng}`);
+
+                    // Pan to show both user and station if possible, or just station
+                    marker.openPopup();
+
+                    // Draw line
+                    var latlngs = [
+                        [lat, lng],
+                        [st.lat, st.lng]
+                    ];
+                    var polyline = L.polyline(latlngs, { color: '#0d6efd', weight: 3, dashArray: '5, 10', opacity: 0.6 }).addTo(map);
+                    stationMarkers.push(polyline);
+                }
+            });
+
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+            Toast.fire({
+                icon: 'success',
+                title: `Found ${stations.length} nearby stations`
+            });
+        }
+
+        // Handle Search Input
+        $('#cityInput').on('keypress', function (e) {
+            if (e.which == 13) {
+                const city = $(this).val();
+                if (city) {
+                    promptForManualLocation(city);
+                }
+            }
+        });
+
+        $(document).ready(function () {
+            // Show Custom Location Prompt
+            Swal.fire({
+                title: 'Enable Location Access',
+                text: "To find the nearest cyber crime cell, we need your location.",
+                icon: 'question',
+                showCancelButton: true,
+                showDenyButton: true,
+                confirmButtonText: '<i class="fas fa-location-dot"></i> Turn On Location',
+                denyButtonText: '<i class="fas fa-keyboard"></i> Enter Manually',
+                cancelButtonText: '<i class="fas fa-times"></i> Close',
+                confirmButtonColor: '#0d6efd',
+                denyButtonColor: '#6c757d',
+                cancelButtonColor: '#dc3545',
+                reverseButtons: true,
+                allowOutsideClick: false,
+                customClass: {
+                    popup: 'rounded-4 p-4',
+                    actions: 'd-flex flex-column flex-sm-row gap-2 w-100 justify-content-center',
+                    confirmButton: 'btn btn-primary rounded-pill px-4 fw-bold order-1',
+                    denyButton: 'btn btn-secondary rounded-pill px-4 fw-bold order-2',
+                    cancelButton: 'btn btn-outline-danger rounded-pill px-4 fw-bold order-3 border-0'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    locateUser();
+                } else if (result.isDenied) {
+                    promptForManualLocation();
+                }
+                // If cancelled (Close), do nothing (stay on map)
+            });
+        });
+
+    </script>
+</body>
+
+</html>
